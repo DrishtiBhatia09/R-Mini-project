@@ -1,0 +1,55 @@
+
+install.packages("tidyverse")
+
+library(tidyverse)
+
+# Load dataset
+df <- read.csv("C:/Users/sakshi bhatia/OneDrive/Desktop/student_performance_50.csv")
+summary(df)
+str(df)
+
+
+#histogram
+ggplot(df, aes(x = StudyHoursPerWeek)) +
+  geom_histogram(binwidth = 2, fill = "skyblue", color = "black") +
+  labs(title = "Histogram of Study Hours per Week",
+       x = "Study Hours per Week",
+       y = "Number of Students")
+
+ggplot(df, aes(x = FinalExamScore)) +
+  geom_histogram(binwidth = 2, fill = "lightcoral", color = "black") +
+  labs(title = "Histogram of Final Exam Score",
+       x = "Final Exam Score",
+       y = "Count")
+
+ggplot(df, aes(x = QuizAverage)) +
+  geom_histogram(binwidth = 2, fill = "lightgreen", color = "black") +
+  labs(title = "Histogram of Quiz Average",
+       x = "Quiz Average Score",
+       y = "Frequency")
+#boxplot
+ggplot(df, aes(x = ClassParticipation, y = QuizAverage, fill = ClassParticipation)) +
+  geom_boxplot() +
+  labs(title="Quiz Scores vs Class Participation Level")
+
+
+# Final Exam Score by Gender
+ggplot(df, aes(x = Gender, y = FinalExamScore, fill = Gender)) +
+  geom_boxplot() +
+  labs(title="Final Scores by Gender")
+
+#scatter plot
+
+ggplot(df, aes(x = StudyHoursPerWeek, y = FinalExamScore)) +
+  geom_point(color="blue") +
+  geom_smooth(method="lm", color="red") +
+  labs(title="Study Hours vs Final Exam Score")
+
+ggplot(df, aes(x = HomeworkCompletion, y = QuizAverage)) +
+  geom_point(color="green") +
+  geom_smooth(method="lm", color="red") +
+  labs(title="Homework Completion vs Quiz Average",
+       x="Homework Completion (%)",
+       y="Quiz Average Score")
+
+
